@@ -1,0 +1,6 @@
+# Structural numbers on the page that are identifiers, not measurements.
+# 2023: the paper's venue year, ICLR 2023.
+2023
+# 2001 and 2021: the first and last seed ids of the sealed 21-seed cohort; seed 2001 is the saved example.
+2001
+2021

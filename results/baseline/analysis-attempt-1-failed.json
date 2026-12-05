@@ -1,0 +1,68 @@
+{
+ "figure_summary": {
+  "abs": {
+   "Exact": {
+    "bias_mean": 7.771561172376095e-17,
+    "bias_sd": 1.0532500405730104e-16,
+    "variance_mean": 1.232718436251456e-33,
+    "variance_sd": 3.898197972235677e-33,
+    "distance_mean": 9.992007221626409e-17,
+    "distance_bar": 0.0
+   },
+   "SoftSub": {
+    "bias_mean": 0.08272762489708345,
+    "bias_sd": 0.06349965784486442,
+    "variance_mean": 0.03127787067762229,
+    "variance_sd": 0.017355514746865846,
+    "distance_mean": 0.27105112434891543,
+    "distance_bar": 0.1664369382391901
+   },
+   "IMLE": {
+    "bias_mean": 0.46029397400087396,
+    "bias_sd": 0.1408267461219908,
+    "variance_mean": 0.030601039630930353,
+    "variance_sd": 0.024265064195463457,
+    "distance_mean": 0.5790853573829402,
+    "distance_bar": 0.17216797278645313
+   },
+   "SFE": {
+    "bias_mean": 0.006293145467835626,
+    "bias_sd": 0.003385479409037908,
+    "variance_mean": 0.1309761155360575,
+    "variance_sd": 0.024856839253977317,
+    "distance_mean": 0.9977561470539124,
+    "distance_bar": 0.3606641117652332
+   },
+   "SIMPLE-F": {
+    "bias_mean": 0.29270146273970343,
+    "bias_sd": 0.16531865644150243,
+    "variance_mean": 0.07639194553491789,
+    "variance_sd": 0.0186074386264461,
+    "distance_mean": 0.6805549617293124,
+    "distance_bar": 0.2532334983223008
+   },
+   "SIMPLE-B": {
+    "bias_mean": 0.37297679811871454,
+    "bias_sd": 0.1404136567318493,
+    "variance_mean": 0.0062891203465781755,
+    "variance_sd": 0.00601933701299615,
+    "distance_mean": 0.4170377706372575,
+    "distance_bar": 0.0641650590379185
+   },
+   "SIMPLE": {
+    "bias_mean": 0.03702957536598862,
+    "bias_sd": 0.020560497933558464,
+    "variance_mean": 0.012322463248747856,
+    "variance_sd": 0.01290379280589523,
+    "distance_mean": 0.24690223722772658,
+    "distance_bar": 0.1031054634501539
+   }
+  }
+ },
+ "orderings": {
+  "abs": {
+   "O1 SIMPLE lowest bias among biased estimators": true,
+   "O2 SFE highest variance": true,
+   "O3 SIMPLE variance below SoftSub, IMLE, SFE, SIMPLE-F": true,
+   "O4 SIMPLE lowest mean distance": true,
+   "O5 SIMPLE-F bias below IMLE": 

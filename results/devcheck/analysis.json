@@ -1,0 +1,182 @@
+{
+ "figure_summary": {
+  "abs": {
+   "Exact": {
+    "bias_mean": 4.4408920985006264e-17,
+    "bias_sd": 7.762744877793949e-17,
+    "variance_mean": 2.465436872502912e-33,
+    "variance_sd": 5.1975972963142366e-33,
+    "distance_mean": 1.1102230246251566e-17,
+    "distance_bar": 0.0
+   },
+   "SoftSub": {
+    "bias_mean": 0.06061121919285227,
+    "bias_sd": 0.05842381416106083,
+    "variance_mean": 0.025890905775155577,
+    "variance_sd": 0.008512393470978902,
+    "distance_mean": 0.23219803975060277,
+    "distance_bar": 0.15543561971346448
+   },
+   "IMLE": {
+    "bias_mean": 0.47120580175888704,
+    "bias_sd": 0.22553011992857017,
+    "variance_mean": 0.025201322796431624,
+    "variance_sd": 0.01311638779213313,
+    "distance_mean": 0.5648664443607417,
+    "distance_bar": 0.1451204991937703
+   },
+   "SFE": {
+    "bias_mean": 0.008328963915902366,
+    "bias_sd": 0.0070240731592997475,
+    "variance_mean": 0.12858300500291314,
+    "variance_sd": 0.015358512901570516,
+    "distance_mean": 0.9929076946761946,
+    "distance_bar": 0.3580158024515379
+   },
+   "SIMPLE-F": {
+    "bias_mean": 0.2714065204601695,
+    "bias_sd": 0.14867644244731204,
+    "variance_mean": 0.07205449942538526,
+    "variance_sd": 0.013768987053959453,
+    "distance_mean": 0.659787505333859,
+    "distance_bar": 0.23021797921737175
+   },
+   "SIMPLE-B": {
+    "bias_mean": 0.35121792548459735,
+    "bias_sd": 0.1627332433068755,
+    "variance_mean": 0.005317779756139146,
+    "variance_sd": 0.004230687045732627,
+    "distance_mean": 0.3941883472864156,
+    "distance_bar": 0.04664971458977525
+   },
+   "SIMPLE": {
+    "bias_mean": 0.03311244502302892,
+    "bias_sd": 0.012482225120266107,
+    "variance_mean": 0.007193283550938257,
+    "variance_sd": 0.0034038480973131724,
+    "distance_mean": 0.20739190265142793,
+    "distance_bar": 0.08238873360374942
+   }
+  },
+  "normal": {
+   "Exact": {
+    "bias_mean": -2.2204460492503132e-17,
+    "bias_sd": 1.7199501139797033e-16,
+    "variance_mean": 2.465436872502912e-33,
+    "variance_sd": 5.1975972963142366e-33,
+    "distance_mean": 0.0,
+    "distance_bar": 0.0
+   },
+   "SoftSub": {
+    "bias_mean": 0.054410824265187244,
+    "bias_sd": 0.03109169664342495,
+    "variance_mean": 0.01189858503405533,
+    "variance_sd": 0.003994814325065269,
+    "distance_mean": 0.1577066522878042,
+    "distance_bar": 0.1103366117696321
+   },
+   "IMLE": {
+    "bias_mean": 0.41273461668156947,
+    "bias_sd": 0.20092840278804816,
+    "variance_mean": 0.021898613868304294,
+    "variance_sd": 0.013243226544046187,
+    "distance_mean": 0.5033629094106506,
+    "distance_bar": 0.13139728880060192
+   },
+   "SFE": {
+    "bias_mean": 0.011189363825776944,
+    "bias_sd": 0.006803412057832477,
+    "variance_mean": 0.1284209557904543,
+    "variance_sd": 0.013173509987579542,
+    "distance_mean": 0.9917792837299343,
+    "distance_bar": 0.3596784509960701
+   },
+   "SIMPLE-F": {
+    "bias_mean": 0.20639174973824592,
+    "bias_sd": 0.08561964038733472,
+    "variance_mean": 0.05443040127566081,
+    "variance_sd": 0.019830611433472818,
+    "distance_mean": 0.5560093914787325,
+    "distance_bar": 0.18934323851436444
+   },
+   "SIMPLE-B": {
+    "bias_mean": 0.2834465383287533,
+    "bias_sd": 0.10456808694591502,
+    "variance_mean": 0.0030920374577950707,
+    "variance_sd": 0.0023421138675890326,
+    "distance_mean": 0.3099782025526685,
+    "distance_bar": 0.02912051785506492
+   },
+   "SIMPLE": {
+    "bias_mean": 0.013437970478676998,
+    "bias_sd": 0.0059480943317490945,
+    "variance_mean": 0.0012728202522756652,
+    "variance_sd": 0.0013913305693735827,
+    "distance_mean": 0.09475732504149173,
+    "distance_bar": 0.030293708761298686
+   }
+  }
+ },
+ "orderings": {
+  "abs": {
+   "O1 SIMPLE lowest bias among biased estimators": true,
+   "O2 SFE highest variance": true,
+   "O3 SIMPLE variance below SoftSub, IMLE, SFE, SIMPLE-F": true,
+   "O4 SIMPLE lowest mean distance": true,
+   "O5 SIMPLE-F bias below IMLE": true,
+   "O6 SIMPLE-B variance below IMLE": true
+  },
+  "normal": {
+   "O1 SIMPLE lowest bias among biased estimators": true,
+   "O2 SFE highest variance": true,
+   "O3 SIMPLE variance below SoftSub, IMLE, SFE, SIMPLE-F": true,
+   "O4 SIMPLE lowest mean distance": true,
+   "O5 SIMPLE-F bias below IMLE": true,
+   "O6 SIMPLE-B variance below IMLE": true
+  }
+ },
+ "mechanism_check": {
+  "max_abs_gap": 0.0006121888151940924,
+  "rows": 20,
+  "rows_within_tolerance": 20,
+  "tolerance": 0.01
+ },
+ "primary": {
+  "unit": "seed (one theta and one target draw, paired across the two targets)",
+  "n": 10,
+  "d_per_seed": [
+   0.014274259865692862,
+   0.016411289963997766,
+   0.03028459804493322,
+   0.025871965355062976,
+   0.02084109722581584,
+   0.03936453089564951,
+   0.0005291208066724451,
+   0.022065475814154523,
+   0.022565350949609098,
+   0.004537056521931038
+  ],
+  "d_closed_form_per_seed": [
+   0.014002831530038118,
+   0.01630254210640769,
+   0.03057153268772994,
+   0.02593769645133992,
+   0.020954296021715058,
+   0.03948180318227368,
+   0.0009220615929009801,
+   0.021512581859708835,
+   0.02236265486026412,
+   0.004578203277279869
+  ],
+  "mean_d": 0.01967447454435193,
+  "sd_d": 0.011496925581383061,
+  "ci95_bootstrap": [
+   0.012773121557354878,
+   0.026408604865781664
+  ],
+  "sign_flip_p": 0.001953125,
+  "seeds_with_d_positive": 10,
+  "decision": "supported",
+  "cohort_needed_for_precision_floor": 21
+ }
+}

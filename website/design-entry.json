@@ -1,0 +1,9 @@
+{
+ "slug": "study-090",
+ "institution": "University of California, Los Angeles",
+ "area": "machine learning: gradient estimators for k-subset sampling",
+ "accent": "#005c37",
+ "type_pairing": "Hoefler Text headings, text and controls / Menlo formulas, seeds and figures (system stacks)",
+ "archetype": "proceedings-and-listing split: question, the paper's Figure 1 result, our finding and control beside one saved seed's SIMPLE bias under both targets, then the paper half beside our half under setting-named headings, then a seed bench with seed list, two-target evidence table, compare picker, step-through and export around one 21-row paired-difference chart, then closed disclosures",
+ "signature": "absolute-value bars: the two bars of b = |N(0, I)| set in the accent wherever the code's target is named, the same accent marking the code's-target rows and the selected seed on the chart"
+}

@@ -1,0 +1,369 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Section 5.1 of the paper says the target is b ~ N(0, I), and the released code draws b = |N(0, I)|.",
+   "display_values": [
+    "5.1",
+    "0"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "On 21 of 21 seeds, SIMPLE's bias was higher with the code's target than with the text's target.",
+   "display_values": [
+    "21"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The mean paired difference was 0.0408 (sd 0.0478, n = 21), with a 95% bootstrap interval of 0.0244 to 0.0640.",
+   "display_values": [
+    "0.0408",
+    "0.0478",
+    "21",
+    "95",
+    "0.0244",
+    "0.0640"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "The exact two-sided sign-flip p over all 2^21 sign patterns is 9.5e-7.",
+   "display_values": [
+    "2",
+    "21",
+    "9.5e-7"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "SIMPLE's mean bias over the 21 seeds was 0.0574 with the code's target and 0.0166 with the text's target.",
+   "display_values": [
+    "21",
+    "0.0574",
+    "0.0166"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The cohort missed its precision floor: the 95% half-width was 0.0198 against the planned 0.005, and about 351 seeds would be needed, so the result is reported as inconclusive.",
+   "display_values": [
+    "95",
+    "0.0198",
+    "0.005",
+    "351"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "The development check on 10 seeds gave an sd of 0.0115, and the 21-seed cohort gave 0.0478, 4.2 times larger.",
+   "display_values": [
+    "10",
+    "0.0115",
+    "21",
+    "0.0478",
+    "4.2"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "A closed form for SIMPLE's bias on this loss matched the measured bias within 0.01 on 42 of 42 rows, with a largest gap of 0.0024.",
+   "display_values": [
+    "0.01",
+    "42",
+    "0.0024"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the 10 seeds of the released plotting cell with the code's target, every Figure 1 value was within 0.003 of readings off the rendered figure, and orderings O1 to O6 all held.",
+   "display_values": [
+    "10",
+    "1",
+    "0.003",
+    "6"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "With the code's target on the 21-seed cohort, SoftSub's mean bias of 0.0490 was below SIMPLE's 0.0574, a gap of 0.0084 inside the 0.01 tie margin that was not tested; on the 10 seeds of the released plotting cell SIMPLE's was lower.",
+   "display_values": [
+    "21",
+    "0.0490",
+    "0.0574",
+    "0.0084",
+    "0.01",
+    "10"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "With the code's target on the 21-seed cohort, SoftSub's mean distance to the exact gradient was 0.2788 against SIMPLE's 0.3054.",
+   "display_values": [
+    "21",
+    "0.2788",
+    "0.3054"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "Paired differences for the other five estimators, computed after the primary result was seen and reported without a decision: SoftSub 0.0089 (14 of 21 seeds above 0), IMLE 0.1652 (14 of 21), SFE -0.0067 (2 of 21), SIMPLE-F 0.1111 (16 of 21) and SIMPLE-B 0.1752 (18 of 21).",
+   "display_values": [
+    "0.0089",
+    "14",
+    "21",
+    "0",
+    "0.1652",
+    "-0.0067",
+    "2",
+    "0.1111",
+    "16",
+    "0.1752",
+    "18"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "A validator that imports nothing from the study code passed 46 of 46 checks and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "46",
+    "8"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "A clean rerun compared 1,649 fields at 1e-9 and the largest difference was 0.",
+   "display_values": [
+    "1,649",
+    "1e-9",
+    "0"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "The study covers one n (10), one k (5) and one loss, with 10,000 one-sample gradients per estimator as in the paper.",
+   "display_values": [
+    "10",
+    "5",
+    "10,000"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "Not run: a cohort of about 351 seeds, a paired test of the SoftSub and SIMPLE gap, varying k, and a loss that is not linear on the support.",
+   "display_values": [
+    "351"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "seed": 2001,
+   "bias_code": 0.05636730882334584,
+   "bias_text": 0.014339771933947532,
+   "closed_form_code": 0.055444865726346215,
+   "closed_form_text": 0.014132753065645653,
+   "d": 0.04202753688939831,
+   "d_closed_form": 0.04131211266070056
+  },
+  {
+   "seed": 2002,
+   "bias_code": 0.03919817902216538,
+   "bias_text": 0.011313674125017825,
+   "closed_form_code": 0.03969238134328945,
+   "closed_form_text": 0.011142818240770902,
+   "d": 0.027884504897147555,
+   "d_closed_form": 0.02854956310251855
+  },
+  {
+   "seed": 2003,
+   "bias_code": 0.05396397047099688,
+   "bias_text": 0.01872648562743251,
+   "closed_form_code": 0.05426698732723356,
+   "closed_form_text": 0.018793252226681045,
+   "d": 0.03523748484356437,
+   "d_closed_form": 0.03547373510055252
+  },
+  {
+   "seed": 2004,
+   "bias_code": 0.04387642066317776,
+   "bias_text": 0.01207742882205265,
+   "closed_form_code": 0.043515480697178144,
+   "closed_form_text": 0.01192916584379522,
+   "d": 0.03179899184112511,
+   "d_closed_form": 0.031586314853382924
+  },
+  {
+   "seed": 2005,
+   "bias_code": 0.021746665261565434,
+   "bias_text": 0.010118860580335953,
+   "closed_form_code": 0.02174224133565472,
+   "closed_form_text": 0.010026102147677962,
+   "d": 0.011627804681229481,
+   "d_closed_form": 0.01171613918797676
+  },
+  {
+   "seed": 2006,
+   "bias_code": 0.06101188006325409,
+   "bias_text": 0.015779608542735968,
+   "closed_form_code": 0.05986631227305028,
+   "closed_form_text": 0.015448120242545937,
+   "d": 0.04523227152051812,
+   "d_closed_form": 0.044418192030504344
+  },
+  {
+   "seed": 2007,
+   "bias_code": 0.04696029220320974,
+   "bias_text": 0.016529286638346186,
+   "closed_form_code": 0.04712614411403737,
+   "closed_form_text": 0.016606874226630652,
+   "d": 0.030431005564863556,
+   "d_closed_form": 0.03051926988740672
+  },
+  {
+   "seed": 2008,
+   "bias_code": 0.03130069890717957,
+   "bias_text": 0.019350701415629334,
+   "closed_form_code": 0.03180941961309525,
+   "closed_form_text": 0.01989788009410487,
+   "d": 0.011949997491550235,
+   "d_closed_form": 0.011911539518990377
+  },
+  {
+   "seed": 2009,
+   "bias_code": 0.09219071099491893,
+   "bias_text": 0.01726105446035331,
+   "closed_form_code": 0.09182337791678097,
+   "closed_form_text": 0.01710525926302975,
+   "d": 0.07492965653456563,
+   "d_closed_form": 0.07471811865375122
+  },
+  {
+   "seed": 2010,
+   "bias_code": 0.04137004374354736,
+   "bias_text": 0.008149134749312337,
+   "closed_form_code": 0.04081033462144146,
+   "closed_form_text": 0.008035665999078567,
+   "d": 0.03322090899423502,
+   "d_closed_form": 0.03277466862236289
+  },
+  {
+   "seed": 2011,
+   "bias_code": 0.28172706496104105,
+   "bias_text": 0.060841756180611495,
+   "closed_form_code": 0.2802808546216159,
+   "closed_form_text": 0.060913492807339376,
+   "d": 0.22088530878042956,
+   "d_closed_form": 0.21936736181427652
+  },
+  {
+   "seed": 2012,
+   "bias_code": 0.12053605068635997,
+   "bias_text": 0.011146285050752658,
+   "closed_form_code": 0.11810162772299948,
+   "closed_form_text": 0.011061871608133655,
+   "d": 0.10938976563560732,
+   "d_closed_form": 0.10703975611486582
+  },
+  {
+   "seed": 2013,
+   "bias_code": 0.02687426874987231,
+   "bias_text": 0.015187668274997512,
+   "closed_form_code": 0.02631474386470556,
+   "closed_form_text": 0.014869765537486312,
+   "d": 0.011686600474874798,
+   "d_closed_form": 0.011444978327219246
+  },
+  {
+   "seed": 2014,
+   "bias_code": 0.016414147997123596,
+   "bias_text": 0.010577994155703596,
+   "closed_form_code": 0.016965012899530563,
+   "closed_form_text": 0.010888679268962309,
+   "d": 0.00583615384142,
+   "d_closed_form": 0.006076333630568254
+  },
+  {
+   "seed": 2015,
+   "bias_code": 0.07246837481896362,
+   "bias_text": 0.03436631381110555,
+   "closed_form_code": 0.07300172251281478,
+   "closed_form_text": 0.034335992627413714,
+   "d": 0.03810206100785807,
+   "d_closed_form": 0.03866572988540107
+  },
+  {
+   "seed": 2016,
+   "bias_code": 0.019484099017768486,
+   "bias_text": 0.006541936498650425,
+   "closed_form_code": 0.019820219564176123,
+   "closed_form_text": 0.006569144917544456,
+   "d": 0.012942162519118061,
+   "d_closed_form": 0.013251074646631666
+  },
+  {
+   "seed": 2017,
+   "bias_code": 0.039223303028148915,
+   "bias_text": 0.018368724767141575,
+   "closed_form_code": 0.039543760449222365,
+   "closed_form_text": 0.018507203290537122,
+   "d": 0.02085457826100734,
+   "d_closed_form": 0.021036557158685243
+  },
+  {
+   "seed": 2018,
+   "bias_code": 0.05683247927536805,
+   "bias_text": 0.014849726648945905,
+   "closed_form_code": 0.056921339325982645,
+   "closed_form_text": 0.014701121315863208,
+   "d": 0.04198275262642215,
+   "d_closed_form": 0.04222021801011944
+  },
+  {
+   "seed": 2019,
+   "bias_code": 0.01360160466413407,
+   "bias_text": 0.008402570775981943,
+   "closed_form_code": 0.01376941412686894,
+   "closed_form_text": 0.008513586710772625,
+   "d": 0.005199033888152127,
+   "d_closed_form": 0.005255827416096315
+  },
+  {
+   "seed": 2020,
+   "bias_code": 0.037038114295520064,
+   "bias_text": 0.014569260521280158,
+   "closed_form_code": 0.037428229031491456,
+   "closed_form_text": 0.01472452223552767,
+   "d": 0.022468853774239905,
+   "d_closed_form": 0.022703706795963785
+  },
+  {
+   "seed": 2021,
+   "bias_code": 0.033103535512568616,
+   "bias_text": 0.009898079573180674,
+   "closed_form_code": 0.03410105267940977,
+   "closed_form_text": 0.010199388217312588,
+   "d": 0.023205455939387942,
+   "d_closed_form": 0.023901664462097183
+  }
+ ],
+ "cohort": {
+  "n": 21,
+  "mean_d": 0.04080442333365308,
+  "ci95": [
+   0.024423272211167107,
+   0.06404442343308221
+  ],
+  "tie_margin": 0.01,
+  "seeds_with_d_positive": 21
+ },
+ "source": {
+  "metrics": "results/extension/metrics.json",
+  "metrics_sha256": "cb6cce8dab8760f1ea87b109dd35f7e748a679402acb34ee5c1fd7dfaa4c25c6",
+  "validation": "results/extension-validation.json"
+ },
+ "data_sha256": "9970419e81e29cc509084c25524fcf8260f514f1464fd3be2c7737bce999dd91"
+}

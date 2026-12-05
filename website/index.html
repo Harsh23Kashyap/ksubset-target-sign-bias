@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>SIMPLE, Section 5.1: does the target's sign change the bias?</title>
+  <meta name="description" content="An independent study of SIMPLE's Figure 1: the paper's text and its released code draw the target differently, and we measured SIMPLE's bias under both on 21 sealed seeds.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead wrap">
+    <p class="kicker">An independent study of <cite>SIMPLE</cite> (Ahmed, Zeng, Niepert and Van den Broeck, ICLR 2023)</p>
+  </header>
+  <main id="main" class="wrap">
+    <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results (data.json) could not be loaded, so the saved example, the seed bench and the chart are empty. The text does not depend on that file.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app">
+      <section class="hero" aria-labelledby="question">
+        <div class="hero-text">
+          <h1 id="question">Does the target's sign change SIMPLE's bias?</h1>
+          <p class="lead">Section 5.1 of the paper says the target is <span class="formula">b&nbsp;~&nbsp;N(0,&nbsp;I)</span>. The released code draws <span class="formula">b&nbsp;=&nbsp;<span class="abs">|</span>N(0,&nbsp;I)<span class="abs">|</span></span>.</p>
+          <h2 class="minor">What the paper showed: Figure 1, <span class="nw">n = 10</span>, <span class="nw">k = 5</span></h2>
+          <p>SIMPLE has the lowest bias of the five biased estimators.</p>
+          <h2 class="minor">Our finding: 21 seeds, both targets</h2>
+          <p>With the code's target, SIMPLE's bias was higher on 21 of 21 seeds. Mean paired difference 0.0408, 95% bootstrap interval 0.0244 to 0.0640.</p>
+          <p class="verdict"><span class="verdict-label">Inconclusive on size.</span> The sealed rule says supported, but the 95% half-width was 0.0198 against the planned 0.005.</p>
+          <h2 class="minor">Control: the paper's 10 seeds, code's target</h2>
+          <p>Every Figure 1 value came within 0.003 of the figure readings, and orderings O1 to O6 all held.</p>
+        </div>
+        <aside class="case-card" aria-labelledby="case-title">
+          <h2 id="case-title" class="minor">Saved example, seed 2001</h2>
+          <dl class="case-values">
+            <div><dt>SIMPLE bias, text's target</dt><dd id="case-text" class="figure"></dd></div>
+            <div><dt>SIMPLE bias, code's target <span class="formula"><span class="abs">|</span>N(0,&nbsp;I)<span class="abs">|</span></span></dt><dd id="case-code" class="figure figure-code"></dd></div>
+            <div><dt>D, code's minus text's</dt><dd id="case-d" class="figure"></dd></div>
+          </dl>
+          <button id="open-case" class="primary" type="button">Open seed 2001 in the bench</button>
+        </aside>
+      </section>
+
+      <section class="half" aria-labelledby="paper">
+        <h2 id="paper">The paper: exact samples, gradients from exact marginals</h2>
+        <p>SIMPLE gives a gradient for choosing exactly k of n items. It draws an exact k-subset sample going forward and, going back, uses the gradient of the exact marginals, which a dynamic program computes (Algorithm 1).</p>
+        <h3>Reproduction: the paper's 10 seeds, code's target</h3>
+        <p>The paper prints no Figure 1 numbers, so we read them off the rendered figure. Our fresh pipeline came within 0.003 of every reading, and orderings O1 to O6 all held.</p>
+        <details id="test">
+          <summary>Section 5.1, the test behind Figure 1</summary>
+          <h4>Figure 1 setting: <span class="nw">n = 10</span>, <span class="nw">k = 5</span>, one loss</h4>
+          <p>Choose 5 of 10 items under the loss <span class="formula">||z&nbsp;-&nbsp;b||^2</span>. The exact gradient follows from enumerating every subset, so each estimator's bias and variance are measured against it over 10,000 one-sample gradients. Figure 1 reports bias, variance and the mean cosine distance of single gradients to the exact gradient. O1 is SIMPLE having the lowest bias of the five biased estimators; O2 to O6 cover variance, mean distance and two pairwise comparisons.</p>
+        </details>
+      </section>
+
+      <section class="half" aria-labelledby="study">
+        <h2 id="study">Our study: text's target against code's target, 21 seeds</h2>
+        <p>Both targets ran on the same 21 sealed seeds (2001 to 2021) with shared theta, normal draw and Monte Carlo streams, so only the signs of b differ. D is SIMPLE's bias with the code's target minus with the text's.</p>
+        <h3>Primary result: 21 seeds, paired on seed</h3>
+        <ul class="facts">
+          <li>D above 0 on 21 of 21 seeds; mean 0.0408 (sd 0.0478, <span class="nw">n = 21</span>).</li>
+          <li>Exact sign-flip p over all 2^21 sign patterns: 9.5e-7.</li>
+          <li>SIMPLE's mean bias: 0.0574 with the code's target, 0.0166 with the text's.</li>
+        </ul>
+        <details id="mechanism">
+          <summary>Mechanism: closed-form bias, 42 rows</summary>
+          <h4>Closed-form bias on this loss, 42 rows</h4>
+          <p>On k-subsets the loss equals <span class="formula">k&nbsp;+&nbsp;||b||^2&nbsp;-&nbsp;2&nbsp;b&nbsp;·&nbsp;z</span>, which is linear in z, so the exact gradient and SIMPLE's mean gradient both have closed forms. The closed-form bias matched the measured bias within 0.01 on 42 of 42 rows, with a largest gap of 0.0024.</p>
+        </details>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-title" tabindex="-1">
+        <h2 id="bench-title">Seed bench: one seed, both targets</h2>
+        <p class="measure">Pick a seed, compare it with a second, step through all 21 and export the evidence as JSON, which <code>website/tools/check_export.py</code> checks.</p>
+        <div class="bench-grid">
+          <div class="bench-controls">
+            <fieldset class="seeds">
+              <legend>Seed</legend>
+              <div class="scroll-region seed-scroll" role="region" aria-label="Seed list"><div id="seed-list" class="seed-list"></div></div>
+            </fieldset>
+            <div class="compare">
+              <label for="compare">Compare with</label>
+              <select id="compare"><option value="">No second seed</option></select>
+            </div>
+            <div class="playback" role="group" aria-label="Step through the 21 seeds">
+              <button id="play" type="button">Step through</button>
+              <button id="pause" type="button">Pause</button>
+              <button id="reset" type="button">First seed</button>
+              <p id="playstate" class="note" aria-live="polite">Playback stopped</p>
+            </div>
+          </div>
+          <div class="bench-evidence">
+            <div class="scroll-region" role="region" aria-label="Evidence table" tabindex="0">
+              <table class="evidence">
+                <caption id="evidence-caption">SIMPLE's bias, both targets</caption>
+                <thead><tr><th scope="col">Measure</th><th scope="col" id="col-a-head">Selected seed</th><th scope="col" id="col-b-head" hidden>Compared seed</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Bias, text's target</th><td id="col-a-text"></td><td id="col-b-text" hidden></td></tr>
+                  <tr class="row-code"><th scope="row">Bias, code's target <span class="formula"><span class="abs">|</span>N(0,&nbsp;I)<span class="abs">|</span></span></th><td id="col-a-code"></td><td id="col-b-code" hidden></td></tr>
+                  <tr class="row-d"><th scope="row">D, code's minus text's</th><td id="col-a-d"></td><td id="col-b-d" hidden></td></tr>
+                  <tr><th scope="row">Closed form, text's target</th><td id="col-a-cft"></td><td id="col-b-cft" hidden></td></tr>
+                  <tr class="row-code"><th scope="row">Closed form, code's target</th><td id="col-a-cfc"></td><td id="col-b-cfc" hidden></td></tr>
+                  <tr><th scope="row">Closed-form D</th><td id="col-a-dcf"></td><td id="col-b-dcf" hidden></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="export">
+              <button id="export" class="primary" type="button">Export as JSON</button>
+              <p id="export-status" class="note" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+        <figure class="ladder-figure">
+          <figcaption>
+            <h3 id="ladder-title">D for each of the 21 seeds</h3>
+          </figcaption>
+          <div class="scroll-region" role="region" aria-label="Chart of D for each seed" tabindex="0">
+            <div id="ladder" class="ladder" role="img" aria-labelledby="ladder-title" aria-describedby="ladder-summary"></div>
+            <p id="ladder-summary" class="ladder-key"></p>
+          </div>
+        </figure>
+      </section>
+
+      <section class="disclosures" aria-labelledby="more">
+        <h2 id="more">Details, checks and limits</h2>
+        <details id="secondary">
+          <summary>Other estimators, after the primary result</summary>
+          <h3>Paired differences for five more estimators, 21 seeds</h3>
+          <p>Computed after the primary result was seen and reported without a decision. Mean D, with the seeds where D was above 0: SoftSub 0.0089 (14 of 21), IMLE 0.1652 (14 of 21), SFE -0.0067 (2 of 21), SIMPLE-F 0.1111 (16 of 21) and SIMPLE-B 0.1752 (18 of 21).</p>
+        </details>
+        <details id="limits">
+          <summary>Limits and work not run</summary>
+          <h3>Scope: one n, one k, one loss</h3>
+          <p>The study covers one n (10), one k (5) and one loss, with 10,000 one-sample gradients per estimator as in the paper. It says nothing about the paper's other experiments, other k, other losses or wall-clock cost.</p>
+          <h3>Development check, 10 seeds, against the 21-seed cohort</h3>
+          <p>The cohort size came from a development check on 10 seeds, whose sd was 0.0115. The 21-seed cohort gave 0.0478, 4.2 times larger, which is why the precision floor was missed.</p>
+          <h3>Code's target, the 21-seed cohort against the paper's 10 seeds: orderings O1 and O4</h3>
+          <p>The 10-seed reproduction and the 21-seed run both used the code's target and the same pipeline; only the seeds differ. With the code's target on the 21-seed cohort, SoftSub's mean bias of 0.0490 was below SIMPLE's 0.0574, a gap of 0.0084 inside the 0.01 tie margin that was not tested; on the 10 seeds of the released plotting cell SIMPLE's was lower. On the same 21 seeds, SoftSub's mean distance to the exact gradient was 0.2788 against SIMPLE's 0.3054.</p>
+          <h3>Work this study did not run</h3>
+          <p>A cohort of about 351 seeds, a paired test of the SoftSub and SIMPLE gap, varying k, and a loss that is not linear on the support.</p>
+        </details>
+        <details id="methods">
+          <summary>Methods, checks and evidence files</summary>
+          <h3>How the 21-seed comparison was run</h3>
+          <p>The protocol, the code, the tests and the lock file were sealed by hash before the run. The implementation is fresh, written from the paper's text in float64 with its own Monte Carlo streams; the released notebook was read but not run, because its license allows noncommercial research use only. Each seed draws theta and one normal vector; the text's arm uses that vector as b and the code's arm its absolute value.</p>
+          <h3>Separate validator and clean rerun, 21-seed run</h3>
+          <p>A validator that imports nothing from the study code passed 46 of 46 checks and rejected 8 of 8 planted corruptions. A clean rerun compared 1,649 fields at 1e-9 and the largest difference was 0.</p>
+          <h3>Files behind the numbers</h3>
+          <ul>
+            <li><code>claims.json</code>: every number in the page text.</li>
+            <li><code>results/extension/metrics.json</code> and <code>results/extension/analysis.json</code>: the 21-seed run, the source of the saved example, the bench and the chart, through the validated projection in <code>website/build/project_data.py</code>.</li>
+            <li><code>results/extension-validation.json</code>: the separate validator's checks.</li>
+            <li><code>results/rerun.json</code>: the clean rerun comparison.</li>
+            <li><code>BASELINE_FIDELITY.md</code>: the reproduction on the paper's 10 seeds.</li>
+            <li><code>PROTOCOL.md</code> and <code>results/freeze.json</code>: the sealed plan.</li>
+          </ul>
+        </details>
+        <details id="sources">
+          <summary>Sources and licenses</summary>
+          <h3>The paper, its code and this site</h3>
+          <ul>
+            <li>Paper: Ahmed, Zeng, Niepert and Van den Broeck, <a href="https://arxiv.org/abs/2210.01941v2">SIMPLE: A Gradient Estimator for k-Subset Sampling</a>, ICLR 2023, arXiv version 2, under the arXiv non-exclusive distribution license.</li>
+            <li>Released code: <a href="https://github.com/UCLA-StarAI/SIMPLE">UCLA-StarAI/SIMPLE</a>, under a noncommercial research-use license. It was read, not run, and none of it is copied here.</li>
+            <li>This site and the study code were written fresh for this study.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap site-footer">
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of SIMPLE: A Gradient Estimator for k-Subset Sampling; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

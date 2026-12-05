@@ -1,0 +1,405 @@
+{
+ "validator": "validate/validate_extension.py",
+ "root": "results/rerun",
+ "inputs": {
+  "results/rerun/results/extension/metrics.json": "6ae1c195eaae79dfffdbe59c127ba99ed54f81aa291df407bcb70d46950b1208",
+  "results/rerun/results/extension/progress.jsonl": "faacec9c9deafcc204f2d9adf3f353bb802490761d3a34124b28a0bf39ee3d97",
+  "results/rerun/results/extension/analysis.json": "7fb2016959053bbec4589854c8a3ea321ca903761e5768159c482c2c5d702d9e",
+  "results/rerun/results/extension-secondary/paired.json": "eada5d70544ea18a3d1b0a03ab59a43b0aa412c5448d0a0df34e0153d8d9cfbb",
+  "results/rerun/results/receipts/extension.json.gz": "e43bd2c208c48b28f4e265b7f6ba24af3e0637be0228892417f1e559469ebc2c"
+ },
+ "reference_inputs": {
+  "PROTOCOL.md": "fc210e6907607fac7e21e893723c7c0ce20a96b22135a57f413055b41a559525",
+  "results/freeze.json": "6fd448c8cd57d2124a99927bad67da1398e40df6bf53010c0f5d1c94688ba629",
+  "results/baseline/metrics.json": "2c7590b7806f4bdd7a3e723bd42d237dd39faaaaaa89610ad064379e786e33f1",
+  "results/devcheck/metrics.json": "fde4e5c506012a61c6bf7fce2c681706a494923129c19810cde68df7dc929433"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sealed files match results/freeze.json",
+   "ok": true,
+   "detail": "9 of 9 match"
+  },
+  {
+   "name": "receipt input hashes equal the seal",
+   "ok": true,
+   "detail": "4 of 4 inputs, returncode 0"
+  },
+  {
+   "name": "paired.json read the same metrics.json",
+   "ok": true,
+   "detail": "6ae1c195eaae79dfffdbe59c127ba99ed54f81aa291df407bcb70d46950b1208"
+  },
+  {
+   "name": "mode is extension",
+   "ok": true,
+   "detail": "mode=extension"
+  },
+  {
+   "name": "declared seeds are 2001 to 2021",
+   "ok": true,
+   "detail": "21 seeds declared"
+  },
+  {
+   "name": "declared targets are abs and normal",
+   "ok": true,
+   "detail": "['abs', 'normal']"
+  },
+  {
+   "name": "declared samples 10000",
+   "ok": true,
+   "detail": "10000"
+  },
+  {
+   "name": "42 rows, one per seed and target",
+   "ok": true,
+   "detail": "42 rows, 42 distinct (seed, target) pairs"
+  },
+  {
+   "name": "every row has samples 10000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "every row has 7 estimators with 4 finite metrics and a closed-form bias",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "development slice is seeds 501 to 510",
+   "ok": true,
+   "detail": "10 seeds"
+  },
+  {
+   "name": "paper baseline has 10 seeds",
+   "ok": true,
+   "detail": "10 seeds"
+  },
+  {
+   "name": "cohort disjoint from development and baseline seeds",
+   "ok": true,
+   "detail": "overlap []"
+  },
+  {
+   "name": "bias and distance in [0, 2], variances non-negative",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "Exact estimator has zero bias and distance on every row",
+   "ok": true,
+   "detail": "largest 4.44e-16"
+  },
+  {
+   "name": "rows in seed-major order, abs before normal",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "row order matches progress.jsonl line by line",
+   "ok": true,
+   "detail": "42 progress lines"
+  },
+  {
+   "name": "row seconds match progress.jsonl",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "n is 21",
+   "ok": true,
+   "detail": "reported 21"
+  },
+  {
+   "name": "per-seed D matches reported, in seed order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "mean D matches reported",
+   "ok": true,
+   "detail": "recomputed 0.0408044233337, reported 0.04080442333365308"
+  },
+  {
+   "name": "sd of D (n - 1) matches reported",
+   "ok": true,
+   "detail": "recomputed 0.0477566604435"
+  },
+  {
+   "name": "seeds with D above 0 matches reported",
+   "ok": true,
+   "detail": "21 of 21"
+  },
+  {
+   "name": "bootstrap 95% interval agrees with reported within 0.002",
+   "ok": true,
+   "detail": "validator [0.0244, 0.0640] (default_rng(0), 10,000 resamples), reported [0.024423272211167107, 0.06404442343308221]"
+  },
+  {
+   "name": "reported sign-flip p consistent with the exact p",
+   "ok": true,
+   "detail": "exact p 9.54e-07 (2 of 2^21 patterns), reported 0.0 from 200000 draws, margin 1.6e-05"
+  },
+  {
+   "name": "sign-test floor is 16 of 21 with p = 0.027",
+   "ok": true,
+   "detail": "floor 16, p 0.0266; 15 of 21 gives p 0.0784"
+  },
+  {
+   "name": "decision recomputed from the protocol rule matches reported",
+   "ok": true,
+   "detail": "validator supported, rule on reported numbers supported, reported supported"
+  },
+  {
+   "name": "cohort needed for the precision floor matches reported",
+   "ok": true,
+   "detail": "351"
+  },
+  {
+   "name": "precision floor missed (95% half-width above 0.005)",
+   "ok": true,
+   "detail": "validator half-width 0.0198"
+  },
+  {
+   "name": "mechanism rows within 0.01 matches reported",
+   "ok": true,
+   "detail": "42 of 42; 38 required"
+  },
+  {
+   "name": "mechanism largest gap matches reported",
+   "ok": true,
+   "detail": "0.002434"
+  },
+  {
+   "name": "mechanism check met",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "closed-form D per seed matches reported",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "closed-form D within 0.0024 of measured D on 21 of 21 seeds",
+   "ok": true,
+   "detail": "largest gap 0.00235"
+  },
+  {
+   "name": "figure summary (abs) matches reported",
+   "ok": true,
+   "detail": "42 values"
+  },
+  {
+   "name": "orderings O1 to O6 (abs) match reported",
+   "ok": true,
+   "detail": "failed ['O1', 'O4']"
+  },
+  {
+   "name": "abs target: SoftSub bias and distance below SIMPLE (O1 and O4 fail)",
+   "ok": true,
+   "detail": "bias 0.0490 vs 0.0574, distance 0.2788 vs 0.3054"
+  },
+  {
+   "name": "figure summary (normal) matches reported",
+   "ok": true,
+   "detail": "42 values"
+  },
+  {
+   "name": "orderings O1 to O6 (normal) match reported",
+   "ok": true,
+   "detail": "failed []"
+  },
+  {
+   "name": "largest D at seed 2011 and smallest at seed 2019",
+   "ok": true,
+   "detail": "max 0.2209 at 2011, min 0.0052 at 2019"
+  },
+  {
+   "name": "secondary paired D (SoftSub) matches paired.json",
+   "ok": true,
+   "detail": "mean 0.0089, 14 of 21 above 0"
+  },
+  {
+   "name": "secondary paired D (IMLE) matches paired.json",
+   "ok": true,
+   "detail": "mean 0.1652, 14 of 21 above 0"
+  },
+  {
+   "name": "secondary paired D (SFE) matches paired.json",
+   "ok": true,
+   "detail": "mean -0.0067, 2 of 21 above 0"
+  },
+  {
+   "name": "secondary paired D (SIMPLE-F) matches paired.json",
+   "ok": true,
+   "detail": "mean 0.1111, 16 of 21 above 0"
+  },
+  {
+   "name": "secondary paired D (SIMPLE-B) matches paired.json",
+   "ok": true,
+   "detail": "mean 0.1752, 18 of 21 above 0"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the rows of seeds 2001 and 2002 (abs)",
+   "rejected": true,
+   "failed_checks": [
+    "rows in seed-major order, abs before normal",
+    "row order matches progress.jsonl line by line",
+    "row seconds match progress.jsonl"
+   ]
+  },
+  {
+   "name": "reorder: swap the first two entries of the reported per-seed D",
+   "rejected": true,
+   "failed_checks": [
+    "per-seed D matches reported, in seed order"
+   ]
+  },
+  {
+   "name": "score change: SIMPLE bias of seed 2005 abs plus 0.001",
+   "rejected": true,
+   "failed_checks": [
+    "per-seed D matches reported, in seed order",
+    "mean D matches reported",
+    "sd of D (n - 1) matches reported",
+    "figure summary (abs) matches reported"
+   ]
+  },
+  {
+   "name": "score change: SoftSub variance of seed 2010 normal plus 0.01",
+   "rejected": true,
+   "failed_checks": [
+    "figure summary (normal) matches reported"
+   ]
+  },
+  {
+   "name": "membership change: drop seed 2021",
+   "rejected": true,
+   "failed_checks": [
+    "42 rows, one per seed and target"
+   ]
+  },
+  {
+   "name": "membership change: replace seed 2021 with development seed 501",
+   "rejected": true,
+   "failed_checks": [
+    "42 rows, one per seed and target",
+    "cohort disjoint from development and baseline seeds"
+   ]
+  },
+  {
+   "name": "label flip: swap the abs and normal labels of seed 2003",
+   "rejected": true,
+   "failed_checks": [
+    "rows in seed-major order, abs before normal",
+    "row order matches progress.jsonl line by line",
+    "per-seed D matches reported, in seed order",
+    "mean D matches reported",
+    "sd of D (n - 1) matches reported",
+    "seeds with D above 0 matches reported",
+    "bootstrap 95% interval agrees with reported within 0.002",
+    "cohort needed for the precision floor matches reported",
+    "closed-form D per seed matches reported",
+    "figure summary (abs) matches reported",
+    "figure summary (normal) matches reported",
+    "largest D at seed 2011 and smallest at seed 2019",
+    "secondary paired D (SoftSub) matches paired.json",
+    "secondary paired D (IMLE) matches paired.json",
+    "secondary paired D (SFE) matches paired.json",
+    "secondary paired D (SIMPLE-F) matches paired.json",
+    "secondary paired D (SIMPLE-B) matches paired.json"
+   ]
+  },
+  {
+   "name": "label flip: swap the SIMPLE and SoftSub labels in seed 2007 abs",
+   "rejected": true,
+   "failed_checks": [
+    "per-seed D matches reported, in seed order",
+    "mean D matches reported",
+    "sd of D (n - 1) matches reported",
+    "bootstrap 95% interval agrees with reported within 0.002",
+    "cohort needed for the precision floor matches reported",
+    "mechanism rows within 0.01 matches reported",
+    "mechanism largest gap matches reported",
+    "closed-form D within 0.0024 of measured D on 21 of 21 seeds",
+    "figure summary (abs) matches reported",
+    "secondary paired D (SoftSub) matches paired.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.04080442333365308,
+  "n": 21,
+  "sd_d": 0.047756660443509964,
+  "ci95_bootstrap_validator": [
+   0.024423272211167107,
+   0.06404442343308221
+  ],
+  "ci95_half_width_validator": 0.019810575610957552,
+  "sign_flip_p_exact": 9.5367431640625e-07,
+  "seeds_with_d_positive": 21,
+  "decision": "supported",
+  "cohort_needed_for_precision_floor": 351,
+  "mechanism_rows_within_0.01": 42,
+  "mechanism_max_gap": 0.002434422963360494,
+  "closed_form_d_max_gap": 0.0023500095207414917,
+  "orderings": {
+   "abs": {
+    "O1": false,
+    "O2": true,
+    "O3": true,
+    "O4": false,
+    "O5": 1.0,
+    "O6": 1.0
+   },
+   "normal": {
+    "O1": true,
+    "O2": true,
+    "O3": true,
+    "O4": true,
+    "O5": 1.0,
+    "O6": 1.0
+   }
+  },
+  "secondary_paired": {
+   "SoftSub": {
+    "mean_d": 0.008891830165487764,
+    "sd_d": 0.030814946130843412,
+    "seeds_with_d_positive": 14
+   },
+   "IMLE": {
+    "mean_d": 0.1652340058805268,
+    "sd_d": 0.26112493662391156,
+    "seeds_with_d_positive": 14
+   },
+   "SFE": {
+    "mean_d": -0.006652124480368131,
+    "sd_d": 0.0065970425930369225,
+    "seeds_with_d_positive": 2
+   },
+   "SIMPLE-F": {
+    "mean_d": 0.11113437646108518,
+    "sd_d": 0.14887033878849357,
+    "seeds_with_d_positive": 16
+   },
+   "SIMPLE-B": {
+    "mean_d": 0.17518308084818662,
+    "sd_d": 0.17967858431149666,
+    "seeds_with_d_positive": 18
+   }
+  }
+ },
+ "tolerances": {
+  "copied values": 1e-12,
+  "validator bootstrap interval endpoints": 0.002,
+  "sign-flip p": "5 binomial standard errors at the exact p plus 1/200000"
+ },
+ "not_checked": [
+  "the gradient estimators themselves (that needs the producer code; the clean rerun covers it)",
+  "the producer's bootstrap stream: the validator draws its own, so the interval is compared within 0.002"
+ ]
+}
