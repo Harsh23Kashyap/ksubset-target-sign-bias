@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <meta name="robots" content="noindex">
   <meta name="color-scheme" content="light dark">
   <title>SIMPLE, Section 5.1: does the target's sign change the bias?</title>
   <meta name="description" content="An independent study of SIMPLE's Figure 1: the paper's text and its released code draw the target differently, and we measured SIMPLE's bias under both on 21 sealed seeds.">
-  <script type="module" crossorigin src="/ksubset-target-sign-bias/assets/main-Dy1Hrh-p.js"></script>
-  <link rel="stylesheet" crossorigin href="/ksubset-target-sign-bias/assets/main-nRiGV6wI.css">
+  <script type="module" crossorigin src="./assets/main-D1JjWjsX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/main-CkAwPhIC.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead wrap">
     <p class="kicker">An independent study of <cite>SIMPLE</cite> (Ahmed, Zeng, Niepert and Van den Broeck, ICLR 2023)</p>
   </header>
-  <main id="main" class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
     <p id="status" class="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
     <div id="error" class="error" hidden>
       <p>The saved results (data.json) could not be loaded, so the saved example, the seed bench and the chart are empty. The text does not depend on that file.</p>
@@ -26,6 +27,7 @@
         <div class="hero-text">
           <h1 id="question">Does the target's sign change SIMPLE's bias?</h1>
           <p class="lead">Section 5.1 of the paper says the target is <span class="formula">b&nbsp;~&nbsp;N(0,&nbsp;I)</span>. The released code draws <span class="formula">b&nbsp;=&nbsp;<span class="abs">|</span>N(0,&nbsp;I)<span class="abs">|</span></span>.</p>
+          <p class="opening-action"><button id="open-case" class="primary" type="button">Open seed 2001 in the bench</button></p>
           <h2 class="minor">What the paper showed: Figure 1, <span class="nw">n = 10</span>, <span class="nw">k = 5</span></h2>
           <p>SIMPLE has the lowest bias of the five biased estimators.</p>
           <h2 class="minor">Our finding: 21 seeds, both targets</h2>
@@ -41,36 +43,7 @@
             <div><dt>SIMPLE bias, code's target <span class="formula"><span class="abs">|</span>N(0,&nbsp;I)<span class="abs">|</span></span></dt><dd id="case-code" class="figure figure-code"></dd></div>
             <div><dt>D, code's minus text's</dt><dd id="case-d" class="figure"></dd></div>
           </dl>
-          <button id="open-case" class="primary" type="button">Open seed 2001 in the bench</button>
         </aside>
-      </section>
-
-      <section class="half" aria-labelledby="paper">
-        <h2 id="paper">The paper: exact samples, gradients from exact marginals</h2>
-        <p>SIMPLE gives a gradient for choosing exactly k of n items. It draws an exact k-subset sample going forward and, going back, uses the gradient of the exact marginals, which a dynamic program computes (Algorithm 1).</p>
-        <h3>Reproduction: the paper's 10 seeds, code's target</h3>
-        <p>The paper prints no Figure 1 numbers, so we read them off the rendered figure. Our fresh pipeline came within 0.003 of every reading, and orderings O1 to O6 all held.</p>
-        <details id="test">
-          <summary>Section 5.1, the test behind Figure 1</summary>
-          <h4>Figure 1 setting: <span class="nw">n = 10</span>, <span class="nw">k = 5</span>, one loss</h4>
-          <p>Choose 5 of 10 items under the loss <span class="formula">||z&nbsp;-&nbsp;b||^2</span>. The exact gradient follows from enumerating every subset, so each estimator's bias and variance are measured against it over 10,000 one-sample gradients. Figure 1 reports bias, variance and the mean cosine distance of single gradients to the exact gradient. O1 is SIMPLE having the lowest bias of the five biased estimators; O2 to O6 cover variance, mean distance and two pairwise comparisons.</p>
-        </details>
-      </section>
-
-      <section class="half" aria-labelledby="study">
-        <h2 id="study">Our study: text's target against code's target, 21 seeds</h2>
-        <p>Both targets ran on the same 21 sealed seeds (2001 to 2021) with shared theta, normal draw and Monte Carlo streams, so only the signs of b differ. D is SIMPLE's bias with the code's target minus with the text's.</p>
-        <h3>Primary result: 21 seeds, paired on seed</h3>
-        <ul class="facts">
-          <li>D above 0 on 21 of 21 seeds; mean 0.0408 (sd 0.0478, <span class="nw">n = 21</span>).</li>
-          <li>Exact sign-flip p over all 2^21 sign patterns: 9.5e-7.</li>
-          <li>SIMPLE's mean bias: 0.0574 with the code's target, 0.0166 with the text's.</li>
-        </ul>
-        <details id="mechanism">
-          <summary>Mechanism: closed-form bias, 42 rows</summary>
-          <h4>Closed-form bias on this loss, 42 rows</h4>
-          <p>On k-subsets the loss equals <span class="formula">k&nbsp;+&nbsp;||b||^2&nbsp;-&nbsp;2&nbsp;b&nbsp;·&nbsp;z</span>, which is linear in z, so the exact gradient and SIMPLE's mean gradient both have closed forms. The closed-form bias matched the measured bias within 0.01 on 42 of 42 rows, with a largest gap of 0.0024.</p>
-        </details>
       </section>
 
       <section id="bench" class="bench" aria-labelledby="bench-title" tabindex="-1">
@@ -125,6 +98,41 @@
         </figure>
       </section>
 
+
+      <details class="reading" id="paper-reading">
+        <summary>The paper and its reproduction</summary>
+      <section class="half" aria-labelledby="paper">
+        <h2 id="paper">The paper: exact samples, gradients from exact marginals</h2>
+        <p>SIMPLE gives a gradient for choosing exactly k of n items. It draws an exact k-subset sample going forward and, going back, uses the gradient of the exact marginals, which a dynamic program computes (Algorithm 1).</p>
+        <h3>Reproduction: the paper's 10 seeds, code's target</h3>
+        <p>The paper prints no Figure 1 numbers, so we read them off the rendered figure. Our fresh pipeline came within 0.003 of every reading, and orderings O1 to O6 all held.</p>
+        <details id="test">
+          <summary>Section 5.1, the test behind Figure 1</summary>
+          <h4>Figure 1 setting: <span class="nw">n = 10</span>, <span class="nw">k = 5</span>, one loss</h4>
+          <p>Choose 5 of 10 items under the loss <span class="formula">||z&nbsp;-&nbsp;b||^2</span>. The exact gradient follows from enumerating every subset, so each estimator's bias and variance are measured against it over 10,000 one-sample gradients. Figure 1 reports bias, variance and the mean cosine distance of single gradients to the exact gradient. O1 is SIMPLE having the lowest bias of the five biased estimators; O2 to O6 cover variance, mean distance and two pairwise comparisons.</p>
+        </details>
+      </section>
+      </details>
+
+      <details class="reading" id="study-reading">
+        <summary>Study design and detailed result</summary>
+      <section class="half" aria-labelledby="study">
+        <h2 id="study">Our study: text's target against code's target, 21 seeds</h2>
+        <p>Both targets ran on the same 21 sealed seeds (2001 to 2021) with shared theta, normal draw and Monte Carlo streams, so only the signs of b differ. D is SIMPLE's bias with the code's target minus with the text's.</p>
+        <h3>Primary result: 21 seeds, paired on seed</h3>
+        <ul class="facts">
+          <li>D above 0 on 21 of 21 seeds; mean 0.0408 (sd 0.0478, <span class="nw">n = 21</span>).</li>
+          <li>Exact sign-flip p over all 2^21 sign patterns: 9.5e-7.</li>
+          <li>SIMPLE's mean bias: 0.0574 with the code's target, 0.0166 with the text's.</li>
+        </ul>
+        <details id="mechanism">
+          <summary>Mechanism: closed-form bias, 42 rows</summary>
+          <h4>Closed-form bias on this loss, 42 rows</h4>
+          <p>On k-subsets the loss equals <span class="formula">k&nbsp;+&nbsp;||b||^2&nbsp;-&nbsp;2&nbsp;b&nbsp;·&nbsp;z</span>, which is linear in z, so the exact gradient and SIMPLE's mean gradient both have closed forms. The closed-form bias matched the measured bias within 0.01 on 42 of 42 rows, with a largest gap of 0.0024.</p>
+        </details>
+      </section>
+      </details>
+
       <section class="disclosures" aria-labelledby="more">
         <h2 id="more">Details, checks and limits</h2>
         <details id="secondary">
@@ -174,6 +182,7 @@
   <footer class="wrap site-footer">
     <p>Built by Harsh Kashyap.</p>
     <p>An independent study of SIMPLE: A Gradient Estimator for k-Subset Sampling; not affiliated with or endorsed by its authors.</p>
+    <p><a href="https://github.com/Harsh23Kashyap/ksubset-target-sign-bias">Source and supplied research evidence</a></p>
   </footer>
-<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/ksubset-target-sign-bias">Source and supplied research evidence</a></p></body>
+</body>
 </html>

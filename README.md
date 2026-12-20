@@ -45,11 +45,17 @@ environment/.venv/bin/python scripts/analyze.py extension
 
 scripts/run.py and scripts/analyze.py import a small integrity helper, `prt.integrity`, from a separate toolkit that is not part of this repository; set PRT_TOOLKIT to its path. The extension refuses to start unless the seal in results/freeze.json is intact, and it will not overwrite results/extension, so the clean rerun ran in results/rerun on byte-identical copies of the sealed files. results/rerun.json records its commands and the comparison: 1,649 fields at 1e-9, timings excluded, largest difference 0. validate/compare_rerun.py made that comparison.
 
-Site:
+Site, using the checked-in public page data:
 
 ```
-cd website && npm ci && npm run build && npm run check && npm run preview
+cd website
+npm ci
+npx --no-install vite build
+npm run check
+npm run preview
 ```
+
+These commands rebuild the presentation and compare its data with the published claims and saved results. They do not rerun the scientific experiment or verify withheld receipts. `npm run build` also regenerates the page data; in this public copy that step stops at the excluded `results/rerun/results/receipts/extension.json.gz`. See PUBLICATION_SCOPE.md. The original data-generation input gate is retained unchanged; regenerating from the original package requires its receipt-bearing inputs.
 
 SITE_BASE sets the path the site is served under (default `./`).
 

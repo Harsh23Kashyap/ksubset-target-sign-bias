@@ -189,3 +189,7 @@ details ul { padding-left: 1.25rem; }
 }
 
 @media print { .playback, .export, .skip { display: none; } }
+
+.opening-action { margin: 1.5rem 0 2rem; }
+.reading { margin-top: 1.5rem; }
+.reading > .half { padding-inline: 0; }

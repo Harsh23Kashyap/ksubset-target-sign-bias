@@ -150,7 +150,10 @@ function savePrefs(): void {
 function setupPlayback(): void {
   const play = $<HTMLButtonElement>("#play");
   const state = $("#playstate");
-  const syncMotion = () => { play.hidden = reducedMotion.matches; };
+  const syncMotion = () => {
+    if (reducedMotion.matches) playback?.pause();
+    play.hidden = reducedMotion.matches;
+  };
   syncMotion();
   reducedMotion.addEventListener("change", syncMotion);
   playback = new Playback(data.cases.length, 700, (i) => select(i), (s) => {
@@ -185,6 +188,21 @@ function setupSavedExampleAction(): void {
   });
 }
 
+function revealReadingTarget(): void {
+  let id: string;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const target = document.getElementById(id);
+  if (!target) return;
+  let parent = target.closest("details");
+  let opened = false;
+  while (parent) {
+    if (!parent.open) { parent.open = true; opened = true; }
+    parent = parent.parentElement?.closest("details") ?? null;
+  }
+  if (opened) requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+}
+window.addEventListener("hashchange", revealReadingTarget);
+
 function render(loaded: StudyData): void {
   data = loaded;
   const prefs = readPrefs<Prefs>(PREFS_KEY, { seed: SAVED_SEED, compare: null });
@@ -200,6 +218,7 @@ function render(loaded: StudyData): void {
   setupPlayback();
   setupExport();
   setupSavedExampleAction();
+  revealReadingTarget();
 }
 
 let started = false;
